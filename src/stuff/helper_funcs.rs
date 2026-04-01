@@ -1,5 +1,4 @@
 use std::io::{self, Write};
-use rand::Rng;
 
 pub fn raw_input() -> String {
     let mut input = String::new();
@@ -38,8 +37,4 @@ pub fn get_i32(prompt: &str) -> i32 {
             Err(_) => println!("get_i32 err"),
         }
     }
-}
-
-pub fn random_num() -> i32 {
-    rand::thread_rng().gen_range(1..=100)
 }

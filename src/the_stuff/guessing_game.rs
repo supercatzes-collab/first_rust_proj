@@ -1,5 +1,6 @@
 use crate::stuff::*;
 use std::cmp::Ordering;
+use rand::Rng;
 
 pub fn gamble() {
     println!("Guess the number fella! If you guess right you become jello!");
@@ -15,4 +16,8 @@ pub fn gamble() {
             }
         }
     }
+}
+
+pub fn random_num() -> i32 {
+    rand::thread_rng().gen_range(1..=100)
 }
