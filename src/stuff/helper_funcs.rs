@@ -8,11 +8,11 @@ pub fn raw_input() -> String {
 
 pub fn get_input_string(prompt: &str) -> String {
     loop {
-        print!("{}", prompt);
+        print!("{prompt}");
         io::stdout().flush().expect("get_input_string failed.");
         let string = raw_input();
         if string.is_empty() {
-            println!("String cannot be empty {}", string);
+            println!("String cannot be empty {string}");
             continue;
         }
         return string;
@@ -31,7 +31,9 @@ pub fn parser_i32(input: &str) -> Result<i32, std::num::ParseIntError> {
 
 pub fn get_i32(prompt: &str) -> i32 {
     loop {
-        let input = get_input_string(prompt);
+        print!("{prompt}");
+        io::stdout().flush().expect("get_i32 failed.");
+        let input = raw_input();
         match parser_i32(&input) {
             Ok(num) => return num,
             Err(_) => println!("get_i32 err"),
