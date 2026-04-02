@@ -23,12 +23,6 @@ pub fn parser_i32(input: &str) -> Result<i32, std::num::ParseIntError> {
     input.trim().parse::<i32>() 
 }
 
-//This function returns an i32 value and expects a string slice as input.
-//Then it declares a variable called input which stores the string returned by the function get_input_string. This function also uses the same string reference as a prompt.
-//Then it converts the recieved string using the parser_i32 function by transfering the data inside the input variable as a reference
-//Match recieves a return value from the function parser_i32, depending on the value recieved, either Ok or Err runs. 
-//just realised this function is completely useless but oh well. 
-
 pub fn get_i32(prompt: &str) -> i32 {
     loop {
         print!("{prompt}");
