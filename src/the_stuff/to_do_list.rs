@@ -56,10 +56,10 @@ fn upd(contents: &mut Vec<Content>) {
     let index = input as usize;
 
     if index < contents.len() {
-        let state_input = get_i32("1|0:" );
+        let state_input = get_i32("1|0: " );
         let state = match state_input {
+            0 => false,
             1 => true,
-            2 => false,
             _ => false,
         };
         contents[index].state = state;
