@@ -52,18 +52,24 @@ fn del(contents: &mut Vec<Content>) {
 
 fn upd(contents: &mut Vec<Content>) {
     view(&contents);
-    let input = get_i32("select index to update: "); 
+    let input = get_i32("select index to update or exit by pressing -1: "); 
     let index = input as usize;
 
     if index < contents.len() {
-        let state_input = get_i32("1|0: " );
-        let state = match state_input {
-            0 => false,
-            1 => true,
-            _ => false,
-        };
-        contents[index].state = state;
+        let con = input_bool();
+        contents[index].state = con;
     } else {
-        println!("invalid index");
+        println!("invalid index: {input}");
+    }
+}
+
+fn input_bool() -> bool {
+    loop {
+        let input = get_i32("1|0: ");
+        match input {
+            0 => break false,
+            1 => break true,
+            _=> println!("invalid input: {input}"),
+        }
     }
 }
